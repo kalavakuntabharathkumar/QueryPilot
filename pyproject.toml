@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "querypilot"
+version = "0.1.0"
+description = "Read-only LangGraph text-to-SQL sales assistant"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["querypilot*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
