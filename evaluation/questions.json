@@ -1,0 +1,6 @@
+[
+  {"question":"Show total sales by region","sql":"SELECT c.region, SUM(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.customer_id=o.customer_id GROUP BY c.region ORDER BY revenue DESC"},
+  {"question":"Which products are in inventory?","sql":"SELECT p.product_name, SUM(i.quantity) AS units FROM inventory i JOIN products p ON p.product_id=i.product_id GROUP BY p.product_name ORDER BY units DESC"},
+  {"question":"How many orders are shipped?","sql":"SELECT COUNT(*) AS shipped_orders FROM orders WHERE status='shipped'"},
+  {"question":"List customers and their order counts","sql":"SELECT c.customer_name, COUNT(o.order_id) AS order_count FROM customers c LEFT JOIN orders o ON o.customer_id=c.customer_id GROUP BY c.customer_id"}
+]
