@@ -20,7 +20,7 @@ def build_agent():
     def plan(state: AgentState):
         schema=state.get("schema") or get_schema()
         if DEMO_MODE:
-            return {"schema":schema,"sql":"SELECT region, SUM(total_amount) AS revenue FROM orders GROUP BY region ORDER BY revenue DESC LIMIT 5","attempts":state.get("attempts",0)}
+            return {"schema":schema,"sql":"SELECT c.region, SUM(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.customer_id=o.customer_id GROUP BY c.region ORDER BY revenue DESC LIMIT 5","attempts":state.get("attempts",0)}
         llm=ChatOllama(model=OLLAMA_MODEL,base_url=OLLAMA_BASE_URL,temperature=0)
         system=("You write SQLite queries for a sales reporting database. Return only one SQL SELECT statement. "
                 "Never modify data. Use only tables and columns in this schema. Do not use markdown.\n"+schema)
